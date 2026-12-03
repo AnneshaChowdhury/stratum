@@ -5,8 +5,8 @@ and produce a structured schema with semantic field labels.
 
 import json
 
-from app.agents.ollama_client import chat, extract_json
-from app.ingestion.base import ParsedData
+from stratum_schema.agents.ollama_client import chat, extract_json
+from stratum_schema.ingestion.base import ParsedData
 
 SYSTEM = """You are a data engineering expert.
 When given raw data samples, you infer precise schemas including field names,

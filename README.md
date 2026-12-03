@@ -10,6 +10,17 @@
 
 ---
 
+## Install
+
+```bash
+pip install stratum-schema
+stratum --port 8000
+```
+
+Import name: `stratum_schema`. Requires Python 3.11+, a PostgreSQL database and a Groq API key (see `.env.example`).
+
+---
+
 ## What is Stratum?
 
 Most data pipelines break the moment the data changes. Schema drift silently corrupts models. Quality rules are written by hand, months after the data arrived. And unstructured data — PDFs, JSON blobs, event streams — never makes it into clean models at all.
@@ -200,7 +211,7 @@ createdb -U stratum stratum
 Run:
 
 ```bash
-uvicorn app.main:app --reload --port 8000
+uvicorn stratum_schema.main:app --reload --port 8000
 ```
 
 API is live at `http://localhost:8000` — interactive docs at `http://localhost:8000/docs`

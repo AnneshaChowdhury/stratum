@@ -2,8 +2,8 @@ import io
 
 import pandas as pd
 
-from app.config import settings
-from app.ingestion.base import ParsedData
+from stratum_schema.config import settings
+from stratum_schema.ingestion.base import ParsedData
 
 
 def parse_csv(content: bytes) -> ParsedData:

@@ -5,6 +5,6 @@ WORKDIR /app
 COPY pyproject.toml .
 RUN pip install --no-cache-dir -e .
 
-COPY app ./app
+COPY stratum_schema ./stratum_schema
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+CMD ["uvicorn", "stratum_schema.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]

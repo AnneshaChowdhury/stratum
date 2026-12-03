@@ -1,7 +1,7 @@
 import json
 
-from app.config import settings
-from app.ingestion.base import ParsedData
+from stratum_schema.config import settings
+from stratum_schema.ingestion.base import ParsedData
 
 
 def _flatten(obj: dict, prefix: str = "", sep: str = ".") -> dict:

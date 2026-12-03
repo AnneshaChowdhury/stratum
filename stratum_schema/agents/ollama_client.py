@@ -3,7 +3,7 @@ import re
 
 from groq import AsyncGroq
 
-from app.config import settings
+from stratum_schema.config import settings
 
 _client: AsyncGroq | None = None
 
