@@ -6,19 +6,19 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.agents.dbt_agent import artifacts_to_zip, generate_dbt_artifacts
-from app.agents.drift_agent import detect_drift
-from app.agents.inference_agent import infer_schema
-from app.agents.modeling_agent import build_data_model
-from app.agents.quality_agent import generate_quality_rules, run_quality_checks
-from app.database import get_db
-from app.ingestion.csv_parser import parse_csv
-from app.ingestion.json_parser import parse_json
-from app.ingestion.pdf_parser import parse_pdf
-from app.models.schema_models import (
+from stratum_schema.agents.dbt_agent import artifacts_to_zip, generate_dbt_artifacts
+from stratum_schema.agents.drift_agent import detect_drift
+from stratum_schema.agents.inference_agent import infer_schema
+from stratum_schema.agents.modeling_agent import build_data_model
+from stratum_schema.agents.quality_agent import generate_quality_rules, run_quality_checks
+from stratum_schema.database import get_db
+from stratum_schema.ingestion.csv_parser import parse_csv
+from stratum_schema.ingestion.json_parser import parse_json
+from stratum_schema.ingestion.pdf_parser import parse_pdf
+from stratum_schema.models.schema_models import (
     DataSource, DriftEvent, DriftSeverity, QualityResult, QualityStatus, SchemaVersion,
 )
-from app.schemas.pydantic_models import DataSourceOut, IngestResponse, QualityResultOut, SchemaVersionOut
+from stratum_schema.schemas.pydantic_models import DataSourceOut, IngestResponse, QualityResultOut, SchemaVersionOut
 
 router = APIRouter()
 

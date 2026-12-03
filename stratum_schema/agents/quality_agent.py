@@ -7,8 +7,8 @@ import json
 import re
 from datetime import datetime
 
-from app.agents.ollama_client import chat, extract_json
-from app.ingestion.base import ParsedData
+from stratum_schema.agents.ollama_client import chat, extract_json
+from stratum_schema.ingestion.base import ParsedData
 
 RULE_GEN_PROMPT = """You are a data quality engineer.
 Given a schema, generate a set of data quality rules to validate incoming data.

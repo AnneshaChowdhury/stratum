@@ -6,7 +6,7 @@ foreign keys, indexes, and a description of design decisions.
 
 import json
 
-from app.agents.ollama_client import chat, extract_json
+from stratum_schema.agents.ollama_client import chat, extract_json
 
 SYSTEM = """You are a senior data architect.
 Given an inferred schema, produce a clean, normalized relational data model.

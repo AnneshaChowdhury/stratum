@@ -3,10 +3,20 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "stratum"
+name = "stratum-schema"
 version = "0.1.0"
 description = "AI agent that ingests unstructured data, infers schemas, and iteratively builds data models with drift detection and quality checks"
 requires-python = ">=3.11"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Annesha Chowdhury" }]
+keywords = ["schema-inference", "data-quality", "schema-drift", "llm", "data-engineering"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Developers",
+    "Topic :: Database",
+]
 dependencies = [
     "fastapi>=0.115.0",
     "uvicorn[standard]>=0.30.0",
@@ -27,6 +37,13 @@ dependencies = [
     "pyyaml>=6.0.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/AnneshaChowdhury/stratum"
+Source = "https://github.com/AnneshaChowdhury/stratum"
+
+[project.scripts]
+stratum = "stratum_schema.cli:main"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0.0",
@@ -35,4 +52,4 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["app"]
+packages = ["stratum_schema"]

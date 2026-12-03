@@ -5,10 +5,10 @@ from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.config import settings
-from app.database import get_db
-from app.kafka.consumer import is_consuming, start_consumer, stop_consumer
-from app.models.schema_models import KafkaTopicSource
+from stratum_schema.config import settings
+from stratum_schema.database import get_db
+from stratum_schema.kafka.consumer import is_consuming, start_consumer, stop_consumer
+from stratum_schema.models.schema_models import KafkaTopicSource
 
 router = APIRouter(prefix="/kafka", tags=["Kafka"])
 

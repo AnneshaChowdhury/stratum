@@ -4,9 +4,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select
 
-from app.api.routes import router
-from app.database import AsyncSessionLocal, init_db
-from app.kafka.routes import router as kafka_router
+from stratum_schema.api.routes import router
+from stratum_schema.database import AsyncSessionLocal, init_db
+from stratum_schema.kafka.routes import router as kafka_router
 
 
 @asynccontextmanager
@@ -18,8 +18,8 @@ async def lifespan(app: FastAPI):
 
 async def _resume_kafka_consumers() -> None:
     """On startup, restart any topics that were active before the last shutdown."""
-    from app.kafka.consumer import start_consumer
-    from app.models.schema_models import KafkaTopicSource
+    from stratum_schema.kafka.consumer import start_consumer
+    from stratum_schema.models.schema_models import KafkaTopicSource
 
     async with AsyncSessionLocal() as db:
         result = await db.execute(
@@ -50,8 +50,8 @@ app.include_router(kafka_router, prefix="/api/v1")
 
 @app.get("/health")
 async def health():
-    from app.kafka.consumer import _active_consumers
-    from app.config import settings
+    from stratum_schema.kafka.consumer import _active_consumers
+    from stratum_schema.config import settings
     return {
         "status": "ok",
         "model": settings.groq_model,

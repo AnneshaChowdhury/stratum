@@ -15,14 +15,14 @@ from aiokafka import AIOKafkaConsumer
 from aiokafka.errors import KafkaError
 from sqlalchemy import select
 
-from app.agents.drift_agent import detect_drift
-from app.agents.inference_agent import infer_schema
-from app.agents.modeling_agent import build_data_model
-from app.agents.quality_agent import generate_quality_rules, run_quality_checks
-from app.config import settings
-from app.database import AsyncSessionLocal
-from app.ingestion.base import ParsedData
-from app.models.schema_models import (
+from stratum_schema.agents.drift_agent import detect_drift
+from stratum_schema.agents.inference_agent import infer_schema
+from stratum_schema.agents.modeling_agent import build_data_model
+from stratum_schema.agents.quality_agent import generate_quality_rules, run_quality_checks
+from stratum_schema.config import settings
+from stratum_schema.database import AsyncSessionLocal
+from stratum_schema.ingestion.base import ParsedData
+from stratum_schema.models.schema_models import (
     DataSource, DriftEvent, DriftSeverity, KafkaTopicSource,
     QualityResult, QualityStatus, SchemaVersion,
 )

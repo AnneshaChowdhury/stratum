@@ -7,7 +7,7 @@ breaking or risky changes in plain English.
 import json
 from dataclasses import dataclass
 
-from app.agents.ollama_client import chat, extract_json
+from stratum_schema.agents.ollama_client import chat, extract_json
 
 SEVERITY_MAP = {
     "added": "additive",
